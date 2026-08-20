@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolFuturo · Aprobación Septiembre 2026</title>
+<style>
+  :root{--bg:#f4f8ff;--card:#ffffff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--accent:#8cc63f;--blue:#0099ff;--ok:#1f9d55;--warn:#ffd166}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:24px 16px 60px}
+  .wrap{max-width:1280px;margin:0 auto}
+  header{text-align:center;margin-bottom:18px}
+  header .brand{font-size:1.05rem;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+  header .brand span{color:var(--accent)}
+  header h1{font-size:1.6rem;margin:8px 0 4px;color:var(--ink)}
+  header p{color:var(--muted);font-size:.95rem}
+  .submit-bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -16px 22px;box-shadow:0 2px 10px #0001}
+  .submit-bar .hint{font-size:.82rem;color:var(--muted)}
+  .submit-bar button{background:var(--accent);color:#163100;font-weight:800;font-size:.95rem;padding:11px 20px;border:none;border-radius:10px;cursor:pointer}
+  .submit-bar button:disabled{opacity:.6;cursor:not-allowed}
+  .counts{font-size:.82rem;font-weight:700}
+  .counts .ap{color:var(--ok)} .counts .ca{color:#b8860b}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #00000012;transition:.18s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-3px);border-color:#cbd5e1}
+  .card.approved{border-color:var(--ok);box-shadow:0 0 0 2px #1f9d5522}
+  .card.changes{border-color:#f0b429;box-shadow:0 0 0 2px #ffd16644}
+  .zoom{display:block;border:0;padding:0;width:100%;background:#000;cursor:zoom-in}
+  .zoom img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+  .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.74rem;font-weight:800;letter-spacing:.05em}
+  .meta .tag{padding:3px 8px;border-radius:20px;font-size:.7rem}
+  .tag.res{background:#e0f2fe;color:#0369a1} .tag.com{background:#fef3c7;color:#92400e} .tag.amb{background:#e6f7e0;color:#2f6d1d}
+  h2{font-size:1.05rem;line-height:1.2}
+  p{font-size:.85rem;color:var(--muted);line-height:1.45}
+  textarea{width:100%;min-height:76px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;color:var(--ink);padding:11px;resize:vertical;font-family:inherit;font-size:.85rem}
+  textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .actions button{border:0;border-radius:10px;padding:11px 8px;font-weight:800;cursor:pointer;font-size:.85rem}
+  .approve{background:var(--ok);color:#fff}
+  .change{background:var(--warn);color:#3a2c00}
+  .status{margin-top:8px;border-radius:10px;padding:8px;text-align:center;background:#f1f5f9;color:var(--muted);font-weight:800;font-size:.8rem}
+  .card.approved .status{background:#e7f6ec;color:var(--ok)}
+  .card.changes .status{background:#fff4d6;color:#b8860b}
+  #lightbox{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;cursor:zoom-out}
+  #lightbox img{max-width:92vw;max-height:92vh;border-radius:10px}
+  #close{position:absolute;top:16px;right:20px;font-size:34px;color:#fff;background:none;border:0;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">☀️ <span>SOLFUTURO</span></div>
+    <h1>Revisión de contenido · Facebook</h1>
+    <p>Septiembre 2026 · 30 publicaciones · comercios medianos + residencias · Cd. Juárez</p>
+  </header>
+
+  <div class="submit-bar">
+    <div class="hint">Revisa cada pieza: <b>Aprobar</b> o <b>Pedir cambios</b> (escribe el detalle en la cajita). Al final presiona <b>Enviar</b>.</div>
+    <div class="counts" id="counts"></div>
+    <button onclick="sendBunker()" id="sendBtn">Enviar revisión ✓</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>No se programará ninguna publicación hasta la aprobación final. · SolFuturo · Hechos en Cd. Juárez desde 2015</footer>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()"><button id="close">×</button><img id="lightboxImg" alt="Vista ampliada"></div>
+
+<script>
+const PB_URL = 'https://aprovaciones.bunkeragent.cloud';
+const BUNKER_CLIENT = 'solfuturo';
+const BUNKER_CAMPAIGN = 'septiembre-2026';
+const KEY = 'solfuturo-septiembre-2026-review';
+let review = JSON.parse(localStorage.getItem(KEY) || '{}');
+
+const AUD = {residencial:'🏠 Residencial', comercial:'🏪 Comercial', ambos:'🔄 Ambos'};
+const DAYS = [
+{d:1,aud:'residencial',title:'TU RECIBO NO DEJA DE SUBIR',desc:'El sol sale gratis todos los días'},
+{d:2,aud:'ambos',title:'¿CUÁNTO PAGAS DE LUZ AL BIMESTRE?',desc:'Encuesta para activar comentarios'},
+{d:3,aud:'comercial',title:'BAJA TU GASTO FIJO MÁS PESADO',desc:'Deduce el 100% el primer año'},
+{d:4,aud:'residencial',title:'¿EN TARIFA DAC? TU RECIBO SE TRIPLICA',desc:'Recupera el control de tu recibo'},
+{d:5,aud:'residencial',title:'ENERGÍA SOLAR SIN PAGAR DE CONTADO',desc:'Financiamiento sin intereses · cuota menor a tu recibo'},
+{d:6,aud:'ambos',title:'+500 INSTALACIONES · 10 AÑOS EN JUÁREZ',desc:'Trato de vecino, no call center'},
+{d:7,aud:'comercial',title:'¿EL SOLAR ES SOLO PARA CASAS?',desc:'Tu negocio es de los que más lo aprovecha'},
+{d:8,aud:'ambos',title:'¿QUÉ HARÍAS CON ESE AHORRO?',desc:'Hasta 95% menos en tu recibo'},
+{d:9,aud:'residencial',title:'SISTEMAS A TU MEDIDA, NO DE CATÁLOGO',desc:'Garantía de por vida en la instalación'},
+{d:10,aud:'ambos',title:'¿CUÁNTOS PANELES NECESITO?',desc:'Depende de tu recibo y tu techo'},
+{d:11,aud:'comercial',title:'SOLAR PARA TU NEGOCIO SIN TOCAR TU CAPITAL',desc:'Financiamiento sin intereses + deducción 100%'},
+{d:12,aud:'residencial',title:'PRENDE EL CLIMA SIN MIEDO AL RECIBO',desc:'45°C en Juárez'},
+{d:13,aud:'residencial',title:'AHORRA $1,800 AL MES',desc:'Instalación real en Col. Campestre'},
+{d:14,aud:'ambos',title:'¿QUÉ ES LA TARIFA DAC?',desc:'Trivia para generar interacción'},
+{d:15,aud:'comercial',title:'UN RESTAURANTE AHORRA $5,300 AL MES',desc:'Cámaras, estufas y climas todo el día'},
+{d:16,aud:'ambos',title:'+8.5 kWh/m² DE SOL AL DÍA',desc:'De los más altos del país'},
+{d:17,aud:'residencial',title:'SUBEN EL VALOR DE TU CASA',desc:'Hasta 20% más rápido en venta'},
+{d:18,aud:'ambos',title:'4 PASOS. SIN SORPRESAS.',desc:'Del recibo al ahorro, con CFE gestionado'},
+{d:19,aud:'comercial',title:'DEDUCE 100% DE TU INVERSIÓN',desc:'En el primer año fiscal'},
+{d:20,aud:'ambos',title:'¿CONOCES A ALGUIEN QUE PAGUE MUCHO?',desc:'Compártele este post'},
+{d:21,aud:'ambos',title:'TU COTIZACIÓN EN 24 HORAS',desc:'Con tu ahorro estimado y opciones'},
+{d:22,aud:'residencial',title:'¿Y SI ESTÁ NUBLADO?',desc:'Nunca te quedas a oscuras'},
+{d:23,aud:'residencial',title:'MANTENIMIENTO PARA QUE NO BAJE TU AHORRO',desc:'Limpieza, cableado, revisión'},
+{d:24,aud:'ambos',title:'INGENIEROS JUARENSES',desc:'No call center · desde 2015'},
+{d:25,aud:'comercial',title:'CADA BIMESTRE SIN SOLAR ES DINERO REGALADO',desc:'Reinviértelo en tu negocio'},
+{d:26,aud:'ambos',title:'PANELES TIER 1 · GARANTÍA 25 AÑOS',desc:'Instalación garantía de por vida · monitoreo 24/7'},
+{d:27,aud:'ambos',title:'TU GRANITO DE ARENA POR EL PLANETA',desc:'Toneladas de CO₂ menos al año'},
+{d:28,aud:'comercial',title:'DE CASAS A MAQUILADORAS DE 2 MW',desc:'Zona Dorada $6,500 · Parque Industrial $18,000'},
+{d:29,aud:'ambos',title:'¿CUÁL ES TU MAYOR DUDA?',desc:'Precio · financiamiento · instalación'},
+{d:30,aud:'ambos',title:'EL SOL NO FALTA EN JUÁREZ',desc:'Reduce hasta 95% tu recibo'}
+];
+const DIAS = ['LUN','MAR','MIE','JUE','VIE','SAB','DOM'];
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  DAYS.forEach(x=>{
+    const dt = new Date(2026,8,x.d);
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.id = 'card-'+x.d;
+    card.innerHTML =
+      '<button class="zoom" onclick="openLightbox('+x.d+')" aria-label="Ampliar día '+x.d+'"><img src="posts/dia-'+String(x.d).padStart(2,'0')+'.png" alt="Día '+x.d+': '+x.title+'" loading="lazy"></button>'+
+      '<div class="body">'+
+        '<div class="meta"><span>DÍA '+x.d+' · '+DIAS[dt.getDay()==0?6:dt.getDay()-1]+' · 2026-09-'+String(x.d).padStart(2,'0')+'</span><span class="tag '+x.aud+'">'+AUD[x.aud]+'</span></div>'+
+        '<h2>'+x.title+'</h2>'+
+        '<p>'+x.desc+'</p>'+
+        '<textarea id="note-'+x.d+'" placeholder="Escribe aquí tus cambios específicos para esta pieza..."></textarea>'+
+        '<div class="actions">'+
+          '<button class="approve" onclick="setStatus('+x.d+',\'approved\')">✓ Aprobar</button>'+
+          '<button class="change" onclick="setStatus('+x.d+',\'changes\')">✎ Pedir cambios</button>'+
+        '</div>'+
+        '<div class="status" id="status-'+x.d+'">Pendiente</div>'+
+      '</div>';
+    grid.appendChild(card);
+  });
+  updateUI();
+}
+
+function updateUI(){
+  DAYS.forEach(x=>{
+    const card = document.getElementById('card-'+x.d);
+    const st = document.getElementById('status-'+x.d);
+    if(!card||!st) return;
+    const s = (review[x.d]||{}).status;
+    card.classList.remove('approved','changes');
+    if(s==='approved'){card.classList.add('approved');st.textContent='✓ Aprobado';}
+    else if(s==='changes'){card.classList.add('changes');st.textContent='✎ Cambios pedidos';}
+    else st.textContent='Pendiente';
+    const ta = document.getElementById('note-'+x.d);
+    if(ta && (review[x.d]||{}).note) ta.value = review[x.d].note;
+  });
+  let ap=0,ca=0; DAYS.forEach(x=>{const s=(review[x.d]||{}).status; if(s==='approved')ap++; else if(s==='changes')ca++;});
+  document.getElementById('counts').innerHTML = '<span class="ap">'+ap+' aprobadas</span> · <span class="ca">'+ca+' con cambios</span>';
+}
+
+function save(){localStorage.setItem(KEY, JSON.stringify(review)); updateUI();}
+function setStatus(day,status){review[day]=review[day]||{};review[day].status=status;review[day].note=document.getElementById('note-'+day).value;save();}
+
+function openLightbox(day){document.getElementById('lightboxImg').src='posts/dia-'+String(day).padStart(2,'0')+'.png';document.getElementById('lightbox').style.display='flex';}
+function closeLightbox(){document.getElementById('lightbox').style.display='none';}
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox();});
+
+function mergePocketBase(){
+  const q = encodeURIComponent("(client='"+BUNKER_CLIENT+"'&&campaign='"+BUNKER_CAMPAIGN+"')");
+  fetch(PB_URL+'/api/collections/approvals/records?filter='+q+'&perPage=200')
+    .then(r=>r.ok?r.json():{items:[]})
+    .then(d=>{(d.items||[]).forEach(row=>{const posts=(row.review&&row.review.posts)||[];posts.forEach(p=>{const d=String(p.id);if(!d)return;review[d]=review[d]||{};const st=p.status;if(st==='approved')review[d].status='approved';else if(st==='changes'||st==='skipped')review[d].status='changes';if(p.note)review[d].note=p.note;});});save();})
+    .catch(()=>{});
+}
+
+function sendBunker(){
+  const posts = Object.keys(review).map(d=>({id:+d,type:'post',status:(review[d].status||'pending'),note:(review[d].note||'')}));
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  fetch(PB_URL+'/api/collections/approvals/records',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({client:BUNKER_CLIENT,campaign:BUNKER_CAMPAIGN,client_name:'SolFuturo',review:{posts}})
+  }).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);alert('✅ Revisión enviada. ¡Gracias!');btn.textContent='Enviado ✓';})
+    .catch(e=>{alert('Error al enviar: '+e.message);btn.disabled=false;btn.textContent='Enviar revisión ✓';});
+}
+
+document.addEventListener('change',e=>{if(e.target.matches('textarea')){const d=e.target.id.split('-')[1];review[d]=review[d]||{status:'pending'};review[d].note=e.target.value;save();}});
+render(); mergePocketBase();
+</script>
+</body>
+</html>
