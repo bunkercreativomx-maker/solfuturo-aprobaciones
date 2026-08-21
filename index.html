@@ -15,11 +15,13 @@
   header h1{font-size:1.6rem;margin:8px 0 4px;color:var(--ink)}
   header p{color:var(--muted);font-size:.95rem}
   .submit-bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -16px 22px;box-shadow:0 2px 10px #0001}
-  .submit-bar .hint{font-size:.82rem;color:var(--muted)}
+  .submit-bar .hint{font-size:.8rem;color:var(--muted)}
   .submit-bar button{background:var(--accent);color:#163100;font-weight:800;font-size:.95rem;padding:11px 20px;border:none;border-radius:10px;cursor:pointer}
   .submit-bar button:disabled{opacity:.6;cursor:not-allowed}
-  .counts{font-size:.82rem;font-weight:700}
+  .counts{font-size:.82rem;font-weight:700;white-space:nowrap}
   .counts .ap{color:var(--ok)} .counts .ca{color:#b8860b}
+  h3.section{font-size:1.2rem;margin:34px 0 4px;color:var(--ink)}
+  h3.section small{color:var(--muted);font-weight:400;font-size:.85rem;margin-left:6px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #00000012;transition:.18s;display:flex;flex-direction:column}
   .card:hover{transform:translateY(-3px);border-color:#cbd5e1}
@@ -33,6 +35,10 @@
   .tag.res{background:#e0f2fe;color:#0369a1} .tag.com{background:#fef3c7;color:#92400e} .tag.amb{background:#e6f7e0;color:#2f6d1d}
   h2{font-size:1.05rem;line-height:1.2}
   p{font-size:.85rem;color:var(--muted);line-height:1.45}
+  details{margin-top:4px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;padding:8px 12px}
+  details summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--blue)}
+  details .primary{font-size:.82rem;color:var(--ink);line-height:1.5;white-space:pre-wrap;margin-top:8px}
+  details .cta{font-size:.78rem;color:var(--muted);margin-top:8px;font-weight:700}
   textarea{width:100%;min-height:76px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;color:var(--ink);padding:11px;resize:vertical;font-family:inherit;font-size:.85rem}
   textarea:focus{outline:2px solid var(--blue);border-color:transparent}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -53,16 +59,20 @@
   <header>
     <div class="brand">☀️ <span>SOLFUTURO</span></div>
     <h1>Revisión de contenido · Facebook</h1>
-    <p>Septiembre 2026 · 30 publicaciones · comercios medianos + residencias · Cd. Juárez</p>
+    <p>Septiembre 2026 · 30 publicaciones + 8 anuncios · comercios medianos + residencias · Cd. Juárez</p>
   </header>
 
   <div class="submit-bar">
-    <div class="hint">Revisa cada pieza: <b>Aprobar</b> o <b>Pedir cambios</b> (escribe el detalle en la cajita). Al final presiona <b>Enviar</b>.</div>
+    <div class="hint">Revisa cada pieza: <b>Aprobar</b> o <b>Pedir cambios</b> (detalle en la cajita). Al final presiona <b>Enviar</b>.</div>
     <div class="counts" id="counts"></div>
     <button onclick="sendBunker()" id="sendBtn">Enviar revisión ✓</button>
   </div>
 
+  <h3 class="section">Publicaciones (30)</h3>
   <main class="grid" id="grid"></main>
+
+  <h3 class="section">Anuncios Facebook <small>(8)</small></h3>
+  <main class="grid" id="adgrid"></main>
 
   <footer>No se programará ninguna publicación hasta la aprobación final. · SolFuturo · Hechos en Cd. Juárez desde 2015</footer>
 </div>
@@ -77,7 +87,9 @@ const KEY = 'solfuturo-septiembre-2026-review';
 let review = JSON.parse(localStorage.getItem(KEY) || '{}');
 
 const AUD = {residencial:'🏠 Residencial', comercial:'🏪 Comercial', ambos:'🔄 Ambos'};
-const DAYS = [
+const DIAS = ['LUN','MAR','MIE','JUE','VIE','SAB','DOM'];
+
+const POSTS = [
 {d:1,aud:'residencial',title:'TU RECIBO NO DEJA DE SUBIR',desc:'El sol sale gratis todos los días'},
 {d:2,aud:'ambos',title:'¿CUÁNTO PAGAS DE LUZ AL BIMESTRE?',desc:'Encuesta para activar comentarios'},
 {d:3,aud:'comercial',title:'BAJA TU GASTO FIJO MÁS PESADO',desc:'Deduce el 100% el primer año'},
@@ -109,55 +121,82 @@ const DAYS = [
 {d:29,aud:'ambos',title:'¿CUÁL ES TU MAYOR DUDA?',desc:'Precio · financiamiento · instalación'},
 {d:30,aud:'ambos',title:'EL SOL NO FALTA EN JUÁREZ',desc:'Reduce hasta 95% tu recibo'}
 ];
-const DIAS = ['LUN','MAR','MIE','JUE','VIE','SAB','DOM'];
+
+const ADS = [
+{id:31,aud:'ambos',img:'meta-01',title:'Reduce hasta 95% tu recibo de luz',desc:'Cotiza gratis con tu recibo de CFE.',primary:'¿Te fijaste que tu recibo de CFE no deja de subir? 📈 Lo que pagabas hace 4 años hoy te cuesta casi el doble, y cada año va en aumento. Mientras tanto, el sol sale gratis todos los días en Juárez.\n\nCon paneles solares SolFuturo reduces hasta 95% tu recibo de luz y te olvidas de los aumentos de CFE.\n\n📲 Márcanos al 656 695 3960 o escríbenos por WhatsApp. Cotizamos con tu recibo, sin compromiso.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
+{id:32,aud:'residencial',img:'meta-02',title:'Prende el clima sin miedo al recibo',desc:'Ahorra hasta 95% con paneles solares.',primary:'En Juárez llegamos a 45°C ☀️🥵 y el aire acondicionado de junio a septiembre te cuesta lo que gastas todo el resto del año.\n\nImagina prender el clima todo el día sin miedo a que llegue el recibo. Con solar eso es posible: generas tu propia energía y pagas hasta 95% menos desde el primer bimestre.\n\n📞 Cotiza gratis: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
+{id:33,aud:'residencial',img:'meta-03',title:'Sal de la tarifa DAC con paneles solares',desc:'Tu recibo se triplica en DAC. Sácalo.',primary:'⚠️ Si tu recibo ya está en TARIFA DAC, perdiste el subsidio y estás pagando casi el triple por la misma luz. Y no es tu culpa — CFE te la aplica al superar cierto consumo.\n\nLa salida es generar tu propia energía. Con SolFuturo bajas tu consumo de CFE y recuperas el control de tu recibo.\n\n📲 Envíanos tu recibo por WhatsApp y te decimos cuánto ahorrarías. 656 695 3960.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
+{id:34,aud:'ambos',img:'meta-04',title:'Hasta 95% menos en tu recibo de luz',desc:'El sol de Juárez trabaja para ti.',primary:'+8.5 kWh/m² de radiación solar al día en Juárez 🌞 — de los índices más altos del país. El sol no falta aquí, solo falta quien lo aproveche.\n\nCon un sistema SolFuturo generas tu propia electricidad y reduces hasta 95% tu recibo de luz desde el primer mes.\n\n📞 Cotiza gratis con tu recibo: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
+{id:35,aud:'ambos',img:'meta-05',title:'Tu cuota menor a lo que pagas de luz hoy',desc:'Financiamiento sin intereses disponible.',primary:'¿Crees que el solar es caro? Con financiamiento SIN intereses, tu cuota mensual suele ser MENOR de lo que hoy pagas de luz 💰.\n\nEs decir: dejas de regalar tu dinero a CFE y lo conviertes en una inversión que se queda en tu propiedad.\n\n📲 Te explicamos las opciones sin compromiso: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
+{id:36,aud:'ambos',img:'meta-06',title:'Hechos en Cd. Juárez desde 2015',desc:'+500 proyectos · 100% certificados.',primary:'+500 instalaciones activas y 10+ años en Ciudad Juárez 🏠. Somos una empresa juarense fundada por ingenieros locales — si nos llamas, te contesta alguien de Juárez, no un call center.\n\nInstalamos en tu colonia, conocemos tu consumo y te damos soporte local continuo.\n\n📞 Habla con un experto real: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
+{id:37,aud:'comercial',img:'meta-07',title:'Deduce 100% de tu inversión solar',desc:'ROI garantizado para tu negocio.',primary:'Dueño de negocio en Juárez 📊: con paneles solares deduces el 100% de tu inversión en el primer año fiscal y optimizas tus costos operativos de energía.\n\nReduce el gasto fijo más pesado y conviértelo en ventaja competitiva con una empresa local que ya instala en maquiladoras y plantas de hasta 2 MW.\n\n📞 Cotiza tu sistema comercial: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
+{id:38,aud:'ambos',img:'meta-08',title:'Garantía de 25 años + soporte local',desc:'Instalación certificada que resiste los vientos de Juárez.',primary:'Paneles Tier 1 con garantía de hasta 25 años, instalación con garantía de por vida y monitoreo 24/7 🔒.\n\nEn SolFuturo no solo te instalamos: te acompañamos desde el análisis de tu recibo hasta que CFE valida tu medidor bidireccional. Soporte local continuo, aquí en Juárez.\n\n📞 Empieza hoy: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'}
+];
+
+function cardHTML(key, imgSrc, metaLeft, tag, title, desc, extraHTML){
+  const tagClass = tag.aud;
+  return '<button class="zoom" onclick="openLightbox(\''+imgSrc+'\')" aria-label="Ampliar"><img src="'+imgSrc+'" alt="'+title+'" loading="lazy"></button>'+
+    '<div class="body">'+
+      '<div class="meta"><span>'+metaLeft+'</span><span class="tag '+tagClass+'">'+AUD[tag.aud]+'</span></div>'+
+      '<h2>'+title+'</h2>'+
+      '<p>'+desc+'</p>'+
+      (extraHTML||'')+
+      '<textarea id="note-'+key+'" placeholder="Escribe aquí tus cambios específicos para esta pieza..."></textarea>'+
+      '<div class="actions">'+
+        '<button class="approve" onclick="setStatus('+key+',\'approved\')">✓ Aprobar</button>'+
+        '<button class="change" onclick="setStatus('+key+',\'changes\')">✎ Pedir cambios</button>'+
+      '</div>'+
+      '<div class="status" id="status-'+key+'">Pendiente</div>'+
+    '</div>';
+}
 
 function render(){
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
-  DAYS.forEach(x=>{
+  POSTS.forEach(x=>{
     const dt = new Date(2026,8,x.d);
-    const card = document.createElement('article');
-    card.className = 'card';
-    card.id = 'card-'+x.d;
-    card.innerHTML =
-      '<button class="zoom" onclick="openLightbox('+x.d+')" aria-label="Ampliar día '+x.d+'"><img src="posts/dia-'+String(x.d).padStart(2,'0')+'.png" alt="Día '+x.d+': '+x.title+'" loading="lazy"></button>'+
-      '<div class="body">'+
-        '<div class="meta"><span>DÍA '+x.d+' · '+DIAS[dt.getDay()==0?6:dt.getDay()-1]+' · 2026-09-'+String(x.d).padStart(2,'0')+'</span><span class="tag '+x.aud+'">'+AUD[x.aud]+'</span></div>'+
-        '<h2>'+x.title+'</h2>'+
-        '<p>'+x.desc+'</p>'+
-        '<textarea id="note-'+x.d+'" placeholder="Escribe aquí tus cambios específicos para esta pieza..."></textarea>'+
-        '<div class="actions">'+
-          '<button class="approve" onclick="setStatus('+x.d+',\'approved\')">✓ Aprobar</button>'+
-          '<button class="change" onclick="setStatus('+x.d+',\'changes\')">✎ Pedir cambios</button>'+
-        '</div>'+
-        '<div class="status" id="status-'+x.d+'">Pendiente</div>'+
-      '</div>';
-    grid.appendChild(card);
+    const metaLeft = 'DÍA '+x.d+' · '+DIAS[dt.getDay()==0?6:dt.getDay()-1]+' · 2026-09-'+String(x.d).padStart(2,'0');
+    const imgSrc = 'posts/dia-'+String(x.d).padStart(2,'0')+'.png';
+    const c = document.createElement('article');
+    c.className='card'; c.id='card-'+x.d;
+    c.innerHTML = cardHTML(x.d, imgSrc, metaLeft, x, x.title, x.desc, null);
+    grid.appendChild(c);
+  });
+
+  const agrid = document.getElementById('adgrid');
+  agrid.innerHTML = '';
+  ADS.forEach(x=>{
+    const extra = '<details><summary>Ver copy completo</summary><div class="primary">'+x.primary.replace(/\n/g,'<br>')+'</div><div class="cta">CTA: '+x.cta+'</div></details>';
+    const c = document.createElement('article');
+    c.className='card'; c.id='card-'+x.id;
+    c.innerHTML = cardHTML(x.id, 'posts/ads/'+x.img+'.png', 'ANUNCIO '+(x.id-30)+' / 8', x, x.title, x.desc, extra);
+    agrid.appendChild(c);
   });
   updateUI();
 }
 
 function updateUI(){
-  DAYS.forEach(x=>{
-    const card = document.getElementById('card-'+x.d);
-    const st = document.getElementById('status-'+x.d);
+  const all = POSTS.map(x=>x.d).concat(ADS.map(x=>x.id));
+  all.forEach(k=>{
+    const card = document.getElementById('card-'+k);
+    const st = document.getElementById('status-'+k);
     if(!card||!st) return;
-    const s = (review[x.d]||{}).status;
+    const s = (review[k]||{}).status;
     card.classList.remove('approved','changes');
     if(s==='approved'){card.classList.add('approved');st.textContent='✓ Aprobado';}
     else if(s==='changes'){card.classList.add('changes');st.textContent='✎ Cambios pedidos';}
     else st.textContent='Pendiente';
-    const ta = document.getElementById('note-'+x.d);
-    if(ta && (review[x.d]||{}).note) ta.value = review[x.d].note;
+    const ta = document.getElementById('note-'+k);
+    if(ta && (review[k]||{}).note) ta.value = review[k].note;
   });
-  let ap=0,ca=0; DAYS.forEach(x=>{const s=(review[x.d]||{}).status; if(s==='approved')ap++; else if(s==='changes')ca++;});
+  let ap=0,ca=0; all.forEach(k=>{const s=(review[k]||{}).status; if(s==='approved')ap++; else if(s==='changes')ca++;});
   document.getElementById('counts').innerHTML = '<span class="ap">'+ap+' aprobadas</span> · <span class="ca">'+ca+' con cambios</span>';
 }
 
 function save(){localStorage.setItem(KEY, JSON.stringify(review)); updateUI();}
-function setStatus(day,status){review[day]=review[day]||{};review[day].status=status;review[day].note=document.getElementById('note-'+day).value;save();}
+function setStatus(key,status){review[key]=review[key]||{};review[key].status=status;review[key].note=document.getElementById('note-'+key).value;save();}
 
-function openLightbox(day){document.getElementById('lightboxImg').src='posts/dia-'+String(day).padStart(2,'0')+'.png';document.getElementById('lightbox').style.display='flex';}
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').style.display='flex';}
 function closeLightbox(){document.getElementById('lightbox').style.display='none';}
 document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox();});
 
@@ -170,7 +209,9 @@ function mergePocketBase(){
 }
 
 function sendBunker(){
-  const posts = Object.keys(review).map(d=>({id:+d,type:'post',status:(review[d].status||'pending'),note:(review[d].note||'')}));
+  const posts = [];
+  POSTS.forEach(x=>{const r=review[x.d]||{}; posts.push({id:x.d,type:'post',status:r.status||'pending',note:r.note||''});});
+  ADS.forEach(x=>{const r=review[x.id]||{}; posts.push({id:x.id,type:'ad',status:r.status||'pending',note:r.note||''});});
   const btn = document.getElementById('sendBtn');
   btn.disabled = true; btn.textContent = 'Enviando…';
   fetch(PB_URL+'/api/collections/approvals/records',{
