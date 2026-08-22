@@ -91,16 +91,16 @@ const DIAS = ['LUN','MAR','MIE','JUE','VIE','SAB','DOM'];
 
 const POSTS = [
 {d:1,aud:'residencial',title:'TU RECIBO NO DEJA DE SUBIR',desc:'El sol sale gratis todos los días'},
-{d:2,aud:'ambos',title:'¿CUÁNTO PAGAS DE LUZ AL BIMESTRE?',desc:'Encuesta para activar comentarios'},
+{d:2,aud:'ambos',title:'¿CUÁNTO PAGAS DE LUZ AL BIMESTRE?',desc:'Mándanos mensaje privado o WhatsApp'},
 {d:3,aud:'comercial',title:'BAJA TU GASTO FIJO MÁS PESADO',desc:'Deduce el 100% el primer año'},
 {d:4,aud:'residencial',title:'¿EN TARIFA DAC? TU RECIBO SE TRIPLICA',desc:'Recupera el control de tu recibo'},
-{d:5,aud:'residencial',title:'ENERGÍA SOLAR SIN PAGAR DE CONTADO',desc:'Financiamiento sin intereses · cuota menor a tu recibo'},
+{d:5,aud:'residencial',title:'ENERGÍA SOLAR SIN PAGAR DE CONTADO',desc:'Financiamiento · cuota menor a tu recibo'},
 {d:6,aud:'ambos',title:'+500 INSTALACIONES · 10 AÑOS EN JUÁREZ',desc:'Trato de vecino, no call center'},
 {d:7,aud:'comercial',title:'¿EL SOLAR ES SOLO PARA CASAS?',desc:'Tu negocio es de los que más lo aprovecha'},
 {d:8,aud:'ambos',title:'¿QUÉ HARÍAS CON ESE AHORRO?',desc:'Hasta 95% menos en tu recibo'},
-{d:9,aud:'residencial',title:'SISTEMAS A TU MEDIDA, NO DE CATÁLOGO',desc:'Garantía de por vida en la instalación'},
-{d:10,aud:'ambos',title:'¿CUÁNTOS PANELES NECESITO?',desc:'Depende de tu recibo y tu techo'},
-{d:11,aud:'comercial',title:'SOLAR PARA TU NEGOCIO SIN TOCAR TU CAPITAL',desc:'Financiamiento sin intereses + deducción 100%'},
+{d:9,aud:'residencial',title:'SISTEMAS A TU MEDIDA, NO DE CATÁLOGO',desc:'Vida útil de 30 años'},
+{d:10,aud:'ambos',title:'¿CUÁNTOS PANELES NECESITO?',desc:'Depende de tu recibo y tu techo · visita técnica sin costo'},
+{d:11,aud:'comercial',title:'SOLAR PARA TU NEGOCIO SIN TOCAR TU CAPITAL',desc:'Financiamiento + deducción fiscal'},
 {d:12,aud:'residencial',title:'PRENDE EL CLIMA SIN MIEDO AL RECIBO',desc:'45°C en Juárez'},
 {d:13,aud:'residencial',title:'AHORRA $1,800 AL MES',desc:'Instalación real en Col. Campestre'},
 {d:14,aud:'ambos',title:'¿QUÉ ES LA TARIFA DAC?',desc:'Trivia para generar interacción'},
@@ -115,7 +115,7 @@ const POSTS = [
 {d:23,aud:'residencial',title:'MANTENIMIENTO PARA QUE NO BAJE TU AHORRO',desc:'Limpieza, cableado, revisión'},
 {d:24,aud:'ambos',title:'INGENIEROS JUARENSES',desc:'No call center · desde 2015'},
 {d:25,aud:'comercial',title:'CADA BIMESTRE SIN SOLAR ES DINERO REGALADO',desc:'Reinviértelo en tu negocio'},
-{d:26,aud:'ambos',title:'PANELES TIER 1 · GARANTÍA 25 AÑOS',desc:'Instalación garantía de por vida · monitoreo 24/7'},
+{d:26,aud:'ambos',title:'PANELES TIER 1 · GARANTÍA 25 AÑOS',desc:'Monitoreo 24/7'},
 {d:27,aud:'ambos',title:'TU GRANITO DE ARENA POR EL PLANETA',desc:'Toneladas de CO₂ menos al año'},
 {d:28,aud:'comercial',title:'DE CASAS A MAQUILADORAS DE 2 MW',desc:'Zona Dorada $6,500 · Parque Industrial $18,000'},
 {d:29,aud:'ambos',title:'¿CUÁL ES TU MAYOR DUDA?',desc:'Precio · financiamiento · instalación'},
@@ -127,10 +127,10 @@ const ADS = [
 {id:32,aud:'residencial',img:'meta-02',title:'Prende el clima sin miedo al recibo',desc:'Ahorra hasta 95% con paneles solares.',primary:'En Juárez llegamos a 45°C ☀️🥵 y el aire acondicionado de junio a septiembre te cuesta lo que gastas todo el resto del año.\n\nImagina prender el clima todo el día sin miedo a que llegue el recibo. Con solar eso es posible: generas tu propia energía y pagas hasta 95% menos desde el primer bimestre.\n\n📞 Cotiza gratis: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
 {id:33,aud:'residencial',img:'meta-03',title:'Sal de la tarifa DAC con paneles solares',desc:'Tu recibo se triplica en DAC. Sácalo.',primary:'⚠️ Si tu recibo ya está en TARIFA DAC, perdiste el subsidio y estás pagando casi el triple por la misma luz. Y no es tu culpa — CFE te la aplica al superar cierto consumo.\n\nLa salida es generar tu propia energía. Con SolFuturo bajas tu consumo de CFE y recuperas el control de tu recibo.\n\n📲 Envíanos tu recibo por WhatsApp y te decimos cuánto ahorrarías. 656 695 3960.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
 {id:34,aud:'ambos',img:'meta-04',title:'Hasta 95% menos en tu recibo de luz',desc:'El sol de Juárez trabaja para ti.',primary:'+8.5 kWh/m² de radiación solar al día en Juárez 🌞 — de los índices más altos del país. El sol no falta aquí, solo falta quien lo aproveche.\n\nCon un sistema SolFuturo generas tu propia electricidad y reduces hasta 95% tu recibo de luz desde el primer mes.\n\n📞 Cotiza gratis con tu recibo: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
-{id:35,aud:'ambos',img:'meta-05',title:'Tu cuota menor a lo que pagas de luz hoy',desc:'Financiamiento sin intereses disponible.',primary:'¿Crees que el solar es caro? Con financiamiento SIN intereses, tu cuota mensual suele ser MENOR de lo que hoy pagas de luz 💰.\n\nEs decir: dejas de regalar tu dinero a CFE y lo conviertes en una inversión que se queda en tu propiedad.\n\n📲 Te explicamos las opciones sin compromiso: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
+{id:35,aud:'ambos',img:'meta-05',title:'Tu cuota menor a lo que pagas de luz hoy',desc:'Financiamiento disponible.',primary:'¿Crees que el solar es caro? Con financiamiento, tu cuota mensual suele ser MENOR de lo que hoy pagas de luz 💰.\n\nEs decir: dejas de regalar tu dinero a CFE y lo conviertes en una inversión que se queda en tu propiedad.\n\n📲 Te explicamos las opciones sin compromiso: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
 {id:36,aud:'ambos',img:'meta-06',title:'Hechos en Cd. Juárez desde 2015',desc:'+500 proyectos · 100% certificados.',primary:'+500 instalaciones activas y 10+ años en Ciudad Juárez 🏠. Somos una empresa juarense fundada por ingenieros locales — si nos llamas, te contesta alguien de Juárez, no un call center.\n\nInstalamos en tu colonia, conocemos tu consumo y te damos soporte local continuo.\n\n📞 Habla con un experto real: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
 {id:37,aud:'comercial',img:'meta-07',title:'Deduce 100% de tu inversión solar',desc:'ROI garantizado para tu negocio.',primary:'Dueño de negocio en Juárez 📊: con paneles solares deduces el 100% de tu inversión en el primer año fiscal y optimizas tus costos operativos de energía.\n\nReduce el gasto fijo más pesado y conviértelo en ventaja competitiva con una empresa local que ya instala en maquiladoras y plantas de hasta 2 MW.\n\n📞 Cotiza tu sistema comercial: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'},
-{id:38,aud:'ambos',img:'meta-08',title:'Garantía de 25 años + soporte local',desc:'Instalación certificada que resiste los vientos de Juárez.',primary:'Paneles Tier 1 con garantía de hasta 25 años, instalación con garantía de por vida y monitoreo 24/7 🔒.\n\nEn SolFuturo no solo te instalamos: te acompañamos desde el análisis de tu recibo hasta que CFE valida tu medidor bidireccional. Soporte local continuo, aquí en Juárez.\n\n📞 Empieza hoy: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'}
+{id:38,aud:'ambos',img:'meta-08',title:'Garantía de 25 años + soporte local',desc:'Instalación certificada que resiste los vientos de Juárez.',primary:'Paneles Tier 1 con garantía de hasta 25 años y monitoreo 24/7 🔒.\n\nEn SolFuturo no solo te instalamos: te acompañamos desde el análisis de tu recibo hasta que CFE valida tu medidor bidireccional. Soporte local continuo, aquí en Juárez.\n\n📞 Empieza hoy: 656 695 3960 o WhatsApp.',cta:'Enviar mensaje · Enviar mensaje de WhatsApp'}
 ];
 
 function cardHTML(key, imgSrc, metaLeft, tag, title, desc, extraHTML){
